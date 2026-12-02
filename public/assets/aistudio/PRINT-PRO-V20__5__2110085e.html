@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PRINT PRO V20</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#16334c;--ink2:#1f4668;--paper:#eef2f6;--card:#fff;--line:#dbe3ec;--text:#16334c;--muted:#64748b;
+--c:#2f6fa8;--c-soft:#eaf1f8;--m:#b42318;--m-soft:#fdecea;--y:#b7791f;--y-soft:#fef3c7;--ok:#17803d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--text);font:15px/1.6 Cairo,"Segoe UI",Tahoma,Arial,sans-serif}
+.app{max-width:1240px;margin:auto;padding:20px 18px 40px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;background:linear-gradient(135deg,var(--ink),var(--ink2));color:#fff;padding:24px 28px;border-radius:14px}
+.brand{display:flex;align-items:center;gap:14px}
+.logo{font-size:28px;font-weight:800;line-height:1.1;letter-spacing:.5px}
+.logo span{font-size:12px;font-weight:700;background:rgba(255,255,255,.16);color:#fff;padding:1px 9px;border-radius:20px;margin-inline-start:10px;vertical-align:middle}
+.tagline{font-size:11.5px;color:#b8c7d8;letter-spacing:1.4px;margin-top:2px}
+.brandname{font-size:18px;font-weight:700;color:#e8eef5}
+nav{margin:16px 0 4px;display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px}
+nav button{display:flex;flex-direction:column;align-items:center;gap:0;padding:11px 6px;background:var(--card);border:1px solid var(--line);border-radius:10px;color:var(--text);cursor:pointer;font:inherit;font-weight:700;line-height:1.35;transition:background .15s,border-color .15s}
+nav button small{font-weight:400;color:var(--muted);font-size:11.5px}
+nav button:hover{border-color:var(--c)}
+nav button.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+nav button.active small{color:#b8c7d8}
+nav button:focus-visible,.btn:focus-visible,summary:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:20px;align-items:start;margin-top:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin-bottom:14px}
+.card h2{margin:0;font-size:22px;font-weight:800}
+.card h3{margin:0 0 12px;font-size:16px;font-weight:700}
+.card h4{margin:16px 0 8px;font-size:14px;color:var(--muted);font-weight:700}
+.head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:12px 0}
+label{display:block;font-size:13px;color:var(--muted);font-weight:600}
+input,select,textarea,button{font:inherit}
+input,select,textarea{width:100%;margin-top:5px;padding:9px 12px;border:1px solid #cdd5df;border-radius:8px;background:#fff;color:var(--text);transition:border-color .15s,box-shadow .15s;font-variant-numeric:tabular-nums}
+input:hover,select:hover{border-color:#9fb0c6}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--c);box-shadow:0 0 0 3px rgba(10,143,199,.18)}
+input[type=checkbox]{width:auto;margin-inline-end:6px;accent-color:var(--c)}
+textarea{resize:vertical;min-height:60px}
+.btn{padding:10px 16px;border-radius:9px;border:1px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer;font-weight:700;transition:background .15s}
+.btn:hover{background:#eef2f6}
+.btn.primary{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn.primary:hover{background:var(--ink2)}
+.btn.ghost{border-color:var(--line);color:var(--muted)}
+.btn.small{padding:6px 12px;font-size:13px}
+.metric{background:#fff;border:1px solid var(--line);border-radius:9px;padding:10px 14px;font-size:13px;color:var(--muted)}
+.metric b{display:block;font-size:20px;margin-top:2px;color:var(--text);font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:10px 8px;border-bottom:1px solid #e8edf2;text-align:right}
+th{background:var(--paper);color:var(--muted);font-size:13px;font-weight:700}
+svg{display:block;max-width:100%;height:240px;margin:12px auto;border-radius:8px}
+.error{color:var(--m);font-weight:700}
+.sticky{position:sticky;top:12px;margin-bottom:0}
+.tot{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:18px 16px;text-align:center}
+.tot span{font-size:14px;color:var(--muted);font-weight:600}
+.tot b{display:block;font-size:36px;line-height:1.25;margin-top:2px;color:var(--ink);font-variant-numeric:tabular-nums}
+.tot small{font-size:15px;font-weight:600;color:var(--muted)}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.line{display:flex;justify-content:space-between;padding:8px 2px;border-bottom:1px solid #edf1f5;font-size:14px;font-variant-numeric:tabular-nums}
+.line.strong{font-weight:800;border-bottom:2px solid var(--ink)}
+.alert{margin-top:12px;padding:10px 12px;border-radius:8px;font-size:13px;font-weight:700}
+.alert.warn{background:var(--y-soft);color:#92400e}.alert.bad{background:var(--m-soft);color:var(--m)}
+.actions{display:grid;gap:8px;margin-top:14px}
+details.card>summary,details.sub>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px}
+details.card>summary{font-weight:700;font-size:16px}
+details>summary::-webkit-details-marker{display:none}
+details>summary::before{content:"";width:7px;height:7px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg) translateY(-2px);transition:transform .15s;flex:none}
+details[open]>summary::before{transform:rotate(-135deg) translateY(-2px)}
+details.sub{margin-top:8px}
+details.sub>summary{color:var(--muted);font-size:14px;font-weight:600}
+details.card>summary+*{margin-top:14px}
+.presets{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;background:var(--paper);border-radius:10px;padding:12px 14px;margin:12px 0}
+.presets label{flex:1;min-width:200px;margin:0}
+.stat{display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:13px;margin-bottom:8px}
+@media(max-width:980px){.layout{grid-template-columns:1fr}.sticky{position:static}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app noprint">
+ <header class="top">
+  <div class="brand">
+   <div><div class="logo">PRINT PRO<span>V20</span></div><div class="tagline">PRINTING &amp; PRODUCTION CALCULATOR</div></div>
+  </div>
+  <div class="brandname" id="brand"></div>
+ </header>
+ <nav id="nav"></nav>
+ <div class="layout">
+  <div>
+   <section class="card">
+    <div class="head"><h2 id="title"></h2><button class="btn ghost small" onclick="reset()">طلب جديد</button></div>
+    <div id="fields"></div>
+   </section>
+   <details class="card"><summary>التوزيع على الفرخ / الرول</summary><div id="result"></div></details>
+   <details class="card"><summary>التشطيبات والإضافات</summary><div id="finish"></div></details>
+   <section class="card">
+    <h3>التسعير</h3>
+    <div class="grid">
+     <label>نسبة الربح على التكلفة %<input data-g="markup" type="number" min="0" step="any"></label>
+     <label>الضريبة<select data-g="vat"><option value="yes">مفعّلة</option><option value="no">ملغاة</option></select></label>
+    </div>
+    <details class="sub"><summary>خيارات إضافية (خصم، تقريب، نسبة الضريبة)</summary>
+     <div class="grid">
+      <label>نوع الخصم<select data-g="dtype"><option value="pct">نسبة %</option><option value="fix">مبلغ ثابت</option></select></label>
+      <label>الخصم<input data-g="disc" type="number" min="0" step="any"></label>
+      <label>نسبة الضريبة %<input data-g="tax" type="number" min="0" step="any"></label>
+      <label>تقريب الإجمالي لأعلى<select data-g="round"><option value="0">بدون</option><option value="1">1</option><option value="5">5</option><option value="10">10</option><option value="50">50</option></select></label>
+      <label>الدفعة المقدمة %<input data-g="dep" type="number" min="0" max="100" step="any"></label>
+     </div>
+    </details>
+   </section>
+   <details class="card">
+    <summary>الإعدادات</summary>
+    <div class="grid">
+     <label>اسم المطبعة (يظهر أعلى الصفحة)<input data-g="company" type="text"></label>
+     <label>العملة<input data-g="cur" type="text"></label>
+    </div>
+   </details>
+  </div>
+  <aside class="side"><div class="card sticky" id="summary"></div></aside>
+ </div>
+ <details class="card">
+  <summary>سجل الطلبات المحفوظة</summary>
+  <div style="margin:12px 0"><button class="btn small" onclick="exportCSV()">تصدير Excel (CSV)</button></div>
+  <div id="history"></div>
+ </details>
+</div>
+
+<script>
+const cats=[['digital','الديجيتال','Digital','🖨️'],['profile','البروفايلات','Profiles','📘'],['folder','الفولدرات','Folders','📁'],['brochure','البروشورات','Brochures','📄'],['invoice','الفواتير والسندات','Invoices','🧾'],['envelope','الأظرف','Envelopes','✉️'],['note','النوت بوك','Notebooks','📓'],['sticker','الاستيكرات','Stickers','🏷️'],['banner','البنرات','Banners','🚩'],['box','البوكسات','Boxes','📦'],['acrylic','الأكريليك','Acrylic','💎'],['forex','الفوركس','Forex','🟦'],['dtf','طباعة DTF','DTF','👕'],['uv','طباعة UV','UV','🔆'],['sub','طباعة القماش','Sublimation','🎽']];
+const LS=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}};
+const SV=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let cat='digital',db=LS('printpro19',{}),H=LS('printpro20h',[]);
+let G=Object.assign({company:'اسم المطبعة',phone:'',addr:'',cur:'ر.س',markup:30,dtype:'pct',disc:0,vat:'yes',tax:15,round:0,dep:50,valid:7,terms:'يبدأ التنفيذ بعد اعتماد التصميم واستلام الدفعة المقدمة.\nالأسعار سارية خلال مدة صلاحية العرض فقط.',cname:'',cphone:'',ref:'',notes:'',seq:1},LS('printpro20',{}));
+let last={valid:false},detOpen=false;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const get=(k,d=0)=>db[cat]?.[k]??d;
+const n=(k,d=0)=>Math.max(0,Number(get(k,d))||0);
+const f=x=>Number(x).toLocaleString('en-US',{maximumFractionDigits:3});
+const fm=x=>Number(x).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+function set(k,v,redraw=false){(db[cat]??={})[k]=v;SV('printpro19',db);redraw?render():calc()}
+function setG(k,v){G[k]=v;SV('printpro20',G);calc()}
+function reset(){delete db[cat];SV('printpro19',db);render()}
+const inp=(k,l,d=0)=>`<label>${l}<input type="number" min="0" step="any" value="${esc(get(k,d))}" oninput="set('${k}',this.value)"></label>`;
+const sel=(k,l,d,opts)=>`<label>${l}<select onchange="set('${k}',this.value,true)">${opts.map(o=>{let [v,t]=Array.isArray(o)?o:[o,o];return `<option value="${esc(v)}" ${String(get(k,d))===String(v)?'selected':''}>${esc(t)}</option>`}).join('')}</select></label>`;
+const grid=(...x)=>`<div class="grid">${x.join('')}</div>`;
+const metric=(l,v)=>`<div class="metric">${l}<b>${v}</b></div>`;
+const table=rows=>`<table>${rows.map(([a,b])=>`<tr><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join('')}</table>`;
+const roll=()=>['sticker','banner','dtf','sub'].includes(cat);
+const large=()=>['sticker','banner'].includes(cat);
+const board=()=>['acrylic','forex'].includes(cat);
+const paper=(p='')=>grid(inp(p+'sw','عرض الشيت (سم)',33),inp(p+'sh','طول الشيت (سم)',48.7),inp(p+'m','هامش كل جانب',.5),inp(p+'g','المسافة',.5),inp(p+'bleed','Bleed',cat==='brochure'?.3:0),sel(p+'mat','نوع الورق','كوشيه',['كوشيه','أوفست','استيكر','كرافت','NCR','مخصوص']),inp(p+'gsm','GSM',350),sel(p+'sides','الأوجه',2,[1,2]),inp(p+'price','سعر الشيت شامل الأوجه'))+maounUI(p);
+const maounOpts=[['none','– بدون حساب معون –'],['100','معون 300-350 جم (100 ورقة 100×70)'],['250','معون 150-170 جم (250 ورقة 100×70)'],['custom','معون مخصوص']];
+const maounUI=p=>grid(sel(p+'mn','نوع المعون | Paper Type','none',maounOpts),...(get(p+'mn','none')==='custom'?[inp(p+'lw','عرض الورقة الكبيرة (سم)',100),inp(p+'lh','طول الورقة الكبيرة (سم)',70),inp(p+'cnt','عدد الورق في المعون',100)]:[]));
+const services=[['paper','الورق','سعر الشيت',2],['print','الطباعة','سعر ثابت',300],['plate','الزنكات','سعر الزنكة',100],['lam','السلوفان','سعر الشيت',.8],['die','الداي كات','سعر القالب',300],['crease','التكسير','سعر التكسير',100],['glue','تغرية اللسان','سعر اللسان لكل ألف',30],['assembly','التقفيل','سعر الألف',150],['foil','البصمة','سعر الألف',250],['emboss','الكفراج','سعر الألف',25],['window','شباك سلوفان','سعر الشباك',300],['bags','تغرية الأكياس','سعر القطعة',1]];
+const finishes={digital:['شرشرة','سلوفان','قص','تكسير','طي','داي كات','بصمة','Spot UV','ترقيم','تخريم'],profile:['دبوس','سلوفان','تكسير','سلك','غراء'],folder:['سلوفان','داي كات','لصق'],brochure:['قص','طي','تكسير','سلوفان'],invoice:['ترقيم','غراء','شرشرة'],envelope:['داي كات','تكسير','غراء','تقفيل'],note:['سلك','غراء','سلوفان','قص','تخريم'],sticker:['قص'],banner:['حلقات','لحام'],acrylic:['طباعة','قص ليزر','تخريم','تلميع','تركيب'],forex:['دبل تيب','CNC','استيكر','قص يدوي']};
+
+
+const defSizes=[['كارت شخصي',9,5.5],['A3',29.7,42],['A4',21,29.7],['A5',14.85,21],['A6',10.5,14.85],['فلاير DL',10,21],['مربع 10',10,10]];
+let SZ=LS('printpro20s',[]);
+function sizeBar(){
+ const all=allSizes(),ca=n('a',cat==='digital'?9:cat==='note'?14.85:21),cb=n('b',cat==='digital'?5.5:cat==='note'?21:29.7),cur=all.findIndex(x=>x.a===ca&&x.b===cb);
+ return `<div class="presets"><label>المقاسات المحفوظة<select id="szsel" onchange="applySize(this.value)"><option value="">اختر مقاسًا...</option>${all.map((x,k)=>`<option value="${k}" ${k===cur?'selected':''}>${esc(x.n)} (${f(x.a)}×${f(x.b)})${x.d?'':' ★'}</option>`).join('')}</select></label>
+ <button class="btn small" onclick="saveSize()">حفظ المقاس الحالي</button><button class="btn small ghost" onclick="delSize()">حذف المقاس المختار</button></div>`;
+}
+function allSizes(){return [...defSizes.map(x=>({n:x[0],a:x[1],b:x[2],d:1})),...SZ.map((x,i)=>({...x,i}))]}
+function applySize(k){const x=allSizes()[k];if(!x)return;(db[cat]??={}).a=x.a;db[cat].b=x.b;SV('printpro19',db);render()}
+function saveSize(){
+ const a=n('a',cat==='digital'?9:cat==='note'?14.85:21),b=n('b',cat==='digital'?5.5:cat==='note'?21:29.7);
+ if(!(a>0&&b>0)){alert('أدخل مقاسًا صحيحًا أولًا');return}
+ const nm=prompt('اسم المقاس','');if(!nm)return;
+ SZ.push({n:nm,a,b});SV('printpro20s',SZ);render();
+}
+function delSize(){
+ const v=$('szsel').value;if(v==='')return;const x=allSizes()[v];
+ if(!x||x.d){alert('المقاسات الجاهزة لا تُحذف، تُحذف فقط المقاسات اللي حفظتها (★)');return}
+ if(!confirm('حذف المقاس "'+x.n+'"؟'))return;SZ.splice(x.i,1);SV('printpro20s',SZ);render();
+}
+
+function render(){
+ $('nav').innerHTML=cats.map(c=>`<button class="${cat===c[0]?'active':''}" onclick="cat='${c[0]}';render()">${c[1]}<small>${c[2]}</small></button>`).join('');
+ $('title').textContent=cats.find(c=>c[0]===cat).slice(1,3).join(' | ');
+ let h=inp('q','الكمية',large()?1:1000)+(cat==='box'?'':sizeBar());
+ if(cat==='box'){
+  h+=grid(inp('sw','عرض الشيت',70),inp('sh','طول الشيت',100),inp('per','عدد العلب بالشيت',2),inp('ream','الشيتات بالمعون',100));
+  h+=grid(...services.map(([k,l,t,d],i)=>`<div class="metric"><label><input type="checkbox" ${get('on'+k,i<8?1:0)?'checked':''} onchange="set('on${k}',this.checked,true)">${l}</label>${get('on'+k,i<8?1:0)?inp(k,t,d)+(k==='plate'?inp('plates','عدد الزنكات',4):k==='glue'?inp('tongues','عدد الألسنة',2):k==='foil'||k==='emboss'?inp(k+'plate','الكليشة',k==='foil'?400:250):k==='window'?inp('windows','عدد الشبابيك',1):k==='bags'?inp('bagsQty','كمية الأكياس',500):''):''}</div>`));
+ }else if(roll()){
+  h+=grid(inp('a','العرض سم',50),inp('b','الطول سم',200),inp('rl','طول الرول متر',large()?50:cat==='sub'?22:30),large()?sel('rw','الرول','auto',['auto',...(cat==='sticker'?[107,124,137,150]:[112,137,160,220,280,320,420,500]),'custom']):inp('rw','عرض الرول سم',cat==='sub'?150:60),inp('custom','عرض مخصوص',150),inp('m','إجمالي هامش العرض',cat==='sticker'?3:1),inp('g','المسافة',.5),inp('extra','هدر إضافي %'),large()?sel('mode','النظام','normal',[['normal','مونتاج عادي'],['tile','تقسيم بالعرض']]):'',large()?inp('ov','Overlap سم',cat==='banner'?5:2):'',inp('price',large()?'سعر المتر المربع':'سعر المتر الطولي'),large()?sel('area','المساحة المعتمدة','net',[['net','بدون هدر'],['gross','بالهدر'],['manual','يدوي']]):'',large()&&get('area')==='manual'?inp('manual','المساحة اليدوية'):'');
+ }else{
+  h+=grid(inp('a','عرض المنتج سم',cat==='digital'?9:cat==='note'?14.85:21),inp('b','طول المنتج سم',cat==='digital'?5.5:cat==='note'?21:29.7));
+  if(board()||cat==='uv'){
+   h+=grid(inp('sw','عرض اللوح / الماكينة',board()?122:100),inp('sh','الطول',board()?240:150),inp('m','الهامش',.5),inp('g','المسافة',.3),inp('price','سعر القطعة'),board()?inp('thick','السمك مم',3):'',cat==='acrylic'?inp('screws','مسامير لكل قطعة',4)+inp('screwPrice','سعر المسمار'):'');
+  }else if(cat==='note'||cat==='profile'){
+   h+=cat==='note'?grid(inp('leaves','الأوراق الداخلية',50),sel('binding','التقفيل','glue',[['glue','غراء'],['wire','سلك']]),inp('spine','الكعب',.5)):inp('pages','عدد الصفحات',12);
+   h+='<h3>الغلاف</h3>'+paper('c')+'<h3>الداخلي</h3>'+paper('i');
+  }else{
+   if(cat==='folder')h+=grid(inp('pockets','عدد الجيوب',1),inp('unit','سعر الفولدر'),inp('pocketPrice','سعر الجيب'));
+   if(cat==='invoice')h+=grid(inp('leaves','الأطقم',50),inp('copies','النسخ',3),inp('unit','سعر الدفتر'));
+   if(cat==='envelope')h+=grid(sel('mode','النوع','ready',[['ready','جاهز'],['custom','مخصوص']]),inp('readyCost','تكلفة الجاهز'),inp('print','إجمالي الطباعة'));
+   h+=paper();
+  }
+ }
+ $('fields').innerHTML=h;
+ $('finish').innerHTML=grid(...(finishes[cat]||[]).map((x,i)=>inp('fin'+i,x)),inp('extraCost','تكلفة إضافية'));
+ calc();
+}
+
+function fit(a,b,w,h,m,g){return [[a,b],[b,a]].map(([x,y])=>{let c=x>0?Math.max(0,Math.floor((w-2*m+g)/(x+g))):0,r=y>0?Math.max(0,Math.floor((h-2*m+g)/(y+g))):0;return{x,y,c,r,count:c*r}}).sort((a,b)=>b.count-a.count)[0]}
+function drawing(k,w,h,q,g){let c=k.c,r=k.r;if(!k.count)return '';let x=(w-c*k.x-(c-1)*g)/2,y=(h-r*k.y-(r-1)*g)/2;return `<svg viewBox="0 0 ${w} ${h}"><rect width="${w}" height="${h}" fill="#fde7cf"/>${Array.from({length:Math.min(q,k.count,500)},(_,i)=>`<rect x="${x+i%c*(k.x+g)}" y="${y+Math.floor(i/c)*(k.y+g)}" width="${k.x}" height="${k.y}" fill="#b9d3ee" stroke="#2f6fa8" stroke-width=".1"/>`).join('')}</svg>`}
+
+let report='';
+function calc(){
+ $('brand').textContent=G.company||'';
+ let q=n('q',large()?1:1000),a=n('a',cat==='digital'?9:cat==='note'?14.85:21),b=n('b',cat==='digital'?5.5:cat==='note'?21:29.7),rows=[],mao=[],h='',valid=q>0&&Number.isInteger(q);
+ function sheet(p,x,y,qty,label){let w=n(p+'sw',33),z=n(p+'sh',48.7),g=n(p+'g',.5),bl=n(p+'bleed',cat==='brochure'?.3:0),k=fit(x+2*bl,y+2*bl,w,z,n(p+'m',.5),g),s=k.count?Math.ceil(qty/k.count):0;valid&&=qty===0||k.count>0;
+  let mx='',mn=get(p+'mn','none');
+  if(mn!=='none'&&s>0){
+   let lw=mn==='custom'?n(p+'lw',100):100,lh=mn==='custom'?n(p+'lh',70):70,cnt=mn==='custom'?n(p+'cnt',100):+mn,k2=fit(w,z,lw,lh,0,0).count;
+   if(k2>0&&cnt>0&&Number.isInteger(cnt)){let big=Math.ceil(s/k2),mc=Math.ceil(big/cnt);mao.push([label,mc]);
+    mx=grid(metric('شيتات من الورقة الكبيرة',k2),metric('ورق كبير '+f(lw)+'×'+f(lh),big),metric('عدد المعون',mc),metric('المتبقي من آخر معون (ورقة)',mc*cnt-big))}
+   else{valid=false;mx='<p class="error">مقاس الشيت أكبر من الورقة الكبيرة، أو عدد الورق في المعون غير صحيح</p>'}
+  }
+  h+=`<h4>${label}</h4>`+grid(metric('قطع بالشيت',k.count),metric('الشيتات',s))+mx+drawing(k,w,z,qty,g);return s*n(p+'price')}
+ if(cat==='box'){
+  let per=n('per',2),s=per?Math.ceil(q/per):0;valid&&=per>0&&Number.isInteger(per)&&n('ream',100)>0;
+  h=grid(metric('الشيتات',s),metric('المعاون',Math.ceil(s/n('ream',100))));mao.push(['البوكسات',Math.ceil(s/n('ream',100))]);
+  let vals=[s*n('paper',2),n('print',300),n('plate',100)*n('plates',4),s*n('lam',.8),n('die',300),n('crease',100),q/1000*n('glue',30)*n('tongues',2),q/1000*n('assembly',150),n('foilplate',400)+q/1000*n('foil',250),n('embossplate',250)+q/1000*n('emboss',25),n('windows',1)*n('window',300),n('bagsQty',500)*n('bags',1)];
+  services.forEach((x,i)=>{if(get('on'+x[0],i<8?1:0))rows.push([x[1],vals[i]])});
+ }else if(roll()){
+  a=n('a',50);b=n('b',200);
+  let tile=large()&&get('mode')==='tile',ov=n('ov',cat==='banner'?5:2),m=n('m',cat==='sticker'?3:1),g=n('g',.5),rl=n('rl',large()?50:cat==='sub'?22:30),qty=q+Math.ceil(q*n('extra')/100),net=a*b*q/10000,ws=large()?(cat==='sticker'?[107,124,137,150]:[112,137,160,220,280,320,420,500]):[n('rw',cat==='sub'?150:60)];
+  if(get('rw')==='custom')ws.push(n('custom',150));
+  let res=[];
+  for(let w of ws)for(let [x,y] of tile?[[a,b]]:[[a,b],[b,a]]){
+   let p=w-m;if(!(p>0&&x>0&&y>0&&rl>0)||tile&&p<=ov)continue;
+   let c=tile?Math.max(1,Math.ceil((x-ov)/(p-ov)-1e-10)):Math.min(qty,Math.floor((p+g)/(x+g))),cap=Math.floor((rl*100+g)/(y+g));
+   if(c<1||cap<1)continue;
+   let r=tile?c*qty:Math.ceil(qty/c),rolls=Math.ceil(r/cap),meters=(r*y+(r-rolls)*g)/100;
+   res.push({w,c,r,rolls,meters,area:meters*w/100,x,y,p,last:x-(c-1)*(p-ov)});
+  }
+  res.sort((a,b)=>large()?a.area-b.area:a.meters-b.meters);
+  let k=large()&&get('rw','auto')!=='auto'?res.find(x=>x.w===(get('rw')==='custom'?n('custom',150):n('rw'))):res[0];
+  valid&&=!!k;
+  if(k){
+   h=grid(metric('أفضل رول',res[0].w+' سم'),metric('متر طولي',f(k.meters)),metric('الرولات',k.rolls),metric('بدون هدر م²',f(net)),metric('بالهدر م²',f(k.area)),metric('الهدر م²',f(k.area-net)),metric(tile?'تقسيمات لكل تصميم':'قطع بالعرض',k.c));
+   if(tile){
+    h+=table([[`${k.c-1} تقسيمات`,`${f(k.p)} × ${b} سم`],['آخر تقسيمة',`${f(k.last)} × ${b} سم`],['الأوفر لاب',ov+' سم']]);
+    if(k.c<=200)h+=`<svg viewBox="0 0 ${a} ${b}">${Array.from({length:k.c},(_,i)=>`<rect x="${i*(k.p-ov)}" width="${i===k.c-1?k.last:k.p}" height="${b}" fill="${i%2?'#b9d3ee':'#d8e6f5'}" stroke="#2f6fa8"/>`).join('')}</svg>`;
+   }else h+=drawing({c:k.c,r:Math.min(5,k.r),x:k.x,y:k.y,count:k.c*Math.min(5,k.r)},k.w,Math.min(5,k.r)*(k.y+g),qty,g);
+   if(large()){
+    h+=table([['السعر بدون هدر',f(net*n('price'))],['السعر بالهدر',f(k.area*n('price'))],...res.filter((x,i)=>res.findIndex(y=>y.w===x.w)===i).map(x=>['رول '+x.w+' سم',f(x.meters)+' م | هدر '+f(x.area-net)+' م²'])]);
+    rows.push(['الطباعة',(get('area')==='gross'?k.area:get('area')==='manual'?n('manual'):net)*n('price')]);
+   }else rows.push(['الطباعة',k.meters*n('price')]);
+  }
+ }else if(board()||cat==='uv'){
+  let w=n('sw',board()?122:100),z=n('sh',board()?240:150),g=n('g',.3),k=fit(a,b,w,z,n('m',.5),g);
+  valid&&=k.count>0;
+  h=grid(metric('قطع في اللوح',k.count),metric('عدد الألواح / التشغيلات',k.count?Math.ceil(q/k.count):0))+drawing(k,w,z,q,g);
+  rows.push(['القطع',q*n('price')]);
+  if(cat==='acrylic')rows.push(['المسامير',q*n('screws',4)*n('screwPrice')]);
+ }else if(cat==='note'||cat==='profile'){
+  let note=cat==='note',glue=get('binding','glue')==='glue',pages=n('pages',12);
+  valid&&=note?n('leaves',50)>0:pages>=4&&pages%4===0;
+  rows.push(['الغلاف',sheet('c',note?a:2*a,note&&glue?2*b+n('spine',.5):b,q*(note&&!glue?2:1),'الغلاف')],['الداخلي',sheet('i',note?a:2*a,b,q*(note?n('leaves',50):Math.max(0,pages/4-1)),'الداخلي')]);
+ }else{
+  let s=sheet('',a,b,cat==='invoice'?q*n('leaves',50)*n('copies',3):q,'المونتاج');
+  if(cat==='folder')rows.push(['الفولدر',q*n('unit')],['الجيوب',q*n('pockets',1)*n('pocketPrice')]);
+  else if(cat==='invoice')rows.push(['الدفاتر',q*n('unit')]);
+  else if(cat==='envelope')rows.push(['الأظرف',get('mode','ready')==='ready'?n('readyCost'):0],['الطباعة',n('print')]);
+  else rows.push(['الطباعة',s]);
+ }
+ const finNames=[];
+ for(let [i,x] of (finishes[cat]||[]).entries())if(n('fin'+i)){rows.push([x,n('fin'+i)]);finNames.push(x)}
+ if(n('extraCost'))rows.push(['إضافات',n('extraCost')]);
+ $('result').innerHTML=h||'<p class="error">راجع المقاسات</p>';
+
+ const cur=esc(G.cur||'');
+ let cost=rows.reduce((s,x)=>s+x[1],0),mk=Math.max(0,+G.markup||0),pre=cost*(1+mk/100),dv=Math.max(0,+G.disc||0),
+  disc=G.dtype==='pct'?pre*Math.min(100,dv)/100:Math.min(pre,dv),net=pre-disc,
+  tax=G.vat==='yes'?net*Math.max(0,+G.tax||0)/100:0,raw=net+tax,rd=Math.max(0,+G.round||0),
+  total=rd?Math.ceil(raw/rd-1e-9)*rd:raw,adj=total-raw,profit=net-cost,margin=net>0?profit/net*100:0,
+  dep=total*Math.min(100,Math.max(0,+G.dep||0))/100;
+ const qn='#'+String(G.seq).padStart(4,'0');
+ last={valid,total,q,qn,cost};
+
+ report=[G.company,cats.find(x=>x[0]===cat)[1],'الكمية: '+q,...rows.map(x=>x[0]+': '+fm(x[1])),...mao.map(x=>'معون '+x[0]+': '+x[1]),'التكلفة: '+fm(cost),'السعر قبل الضريبة: '+fm(net),'الضريبة: '+fm(tax),'الإجمالي: '+fm(total)+' '+(G.cur||'')].join('\n');
+
+ if(!valid){$('summary').innerHTML='<p class="error">راجع المقاسات والكمية</p>';return}
+ let warn='';
+ if(profit<0)warn='<div class="alert bad">السعر أقل من التكلفة، أنت تبيع بخسارة.</div>';
+ else if(margin<10)warn='<div class="alert warn">هامش الربح منخفض (أقل من 10%).</div>';
+ $('summary').innerHTML=`
+  <div class="tot"><span>الإجمالي النهائي</span><b>${fm(total)} <small>${cur}</small></b></div>
+  <div class="mgrid">${metric('سعر الوحدة',fm(total/q))}${metric('صافي الربح',fm(profit))}</div>
+  ${warn}
+  ${mao.length?'<h4>الورق والمعون</h4>'+mao.map(([l,c])=>`<div class="line"><span>${esc(l)}</span><span>${c} معون</span></div>`).join(''):''}
+  <details class="sub" ${detOpen?'open':''} ontoggle="detOpen=this.open"><summary>تفصيل الحساب</summary>
+  ${rows.map(([l,v])=>`<div class="line"><span>${esc(l)}</span><span>${fm(v)}</span></div>`).join('')}
+  <div class="line strong"><span>إجمالي التكلفة</span><span>${fm(cost)}</span></div>
+  <div class="line"><span>الربح (${f(mk)}%)</span><span>${fm(pre-cost)}</span></div>
+  ${disc?`<div class="line"><span>الخصم</span><span>- ${fm(disc)}</span></div>`:''}
+  <div class="line"><span>قبل الضريبة</span><span>${fm(net)}</span></div>
+  <div class="line"><span>الضريبة</span><span>${fm(tax)}</span></div>
+  ${adj>0.004?`<div class="line"><span>تقريب</span><span>${fm(adj)}</span></div>`:''}
+  ${+G.dep>0?`<div class="line"><span>الدفعة المقدمة (${f(+G.dep)}%)</span><span>${fm(dep)}</span></div>`:''}
+  </details>
+  <div class="actions">
+   <button class="btn primary" onclick="saveOrder()">حفظ في السجل</button>
+   <button class="btn ghost" onclick="copyReport()">نسخ ملخص التكلفة</button>
+  </div>`;
+
+}
+
+async function copyReport(){try{await navigator.clipboard.writeText(report)}catch(e){prompt('انسخ التقرير',report)}}
+
+function saveOrder(){
+ if(!last.valid){alert('راجع المقاسات والكمية أولًا');return}
+ const nm=prompt('اسم الطلب أو العميل (اختياري)','');if(nm===null)return;
+ H.unshift({id:Date.now(),d:new Date().toLocaleDateString('en-GB'),cat,qn:last.qn,cname:nm,q:last.q,total:last.total,data:JSON.parse(JSON.stringify(db[cat]||{}))});
+ H=H.slice(0,300);G.seq=(+G.seq||1)+1;SV('printpro20h',H);SV('printpro20',G);bind();renderHist();calc();
+}
+function loadOrder(i){const o=H[i];if(!o)return;cat=o.cat;db[cat]=JSON.parse(JSON.stringify(o.data));SV('printpro19',db);bind();render();window.scrollTo({top:0,behavior:'smooth'})}
+function delOrder(i){if(!confirm('حذف هذا الطلب من السجل؟'))return;H.splice(i,1);SV('printpro20h',H);renderHist()}
+function renderHist(){
+ if(!H.length){$('history').innerHTML='<p style="color:var(--muted)">لا توجد طلبات محفوظة بعد.</p>';return}
+ const sum=H.reduce((s,x)=>s+x.total,0);
+ $('history').innerHTML=`<div class="stat"><span>عدد الطلبات: ${H.length}</span><span>إجمالي القيمة: ${fm(sum)} ${esc(G.cur||'')}</span></div>
+ <div style="overflow:auto"><table><tr><th>التاريخ</th><th>الرقم</th><th>الطلب / العميل</th><th>المنتج</th><th>الكمية</th><th>الإجمالي</th><th></th></tr>
+ ${H.map((x,i)=>`<tr><td>${esc(x.d)}</td><td>${esc(x.qn)}</td><td>${esc(x.cname||'-')}</td><td>${esc(cats.find(c=>c[0]===x.cat)?.[1]||x.cat)}</td><td>${f(x.q)}</td><td>${fm(x.total)}</td><td style="white-space:nowrap"><button class="btn small" onclick="loadOrder(${i})">فتح</button> <button class="btn small ghost" onclick="delOrder(${i})">حذف</button></td></tr>`).join('')}</table></div>`;
+}
+function exportCSV(){
+ if(!H.length){alert('السجل فارغ');return}
+ const c=s=>{s=String(s??'');if(/^[=+\-@]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};
+ const lines=[['التاريخ','رقم الطلب','العميل','المنتج','الكمية','الإجمالي'].map(c).join(',')].concat(H.map(x=>[x.d,x.qn,x.cname,cats.find(k=>k[0]===x.cat)?.[1]||x.cat,x.q,x.total.toFixed(2)].map(c).join(',')));
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'}));a.download='print-pro-orders.csv';document.body.appendChild(a);a.click();a.remove();
+}
+
+function bind(){
+ document.querySelectorAll('[data-g]').forEach(el=>{
+  el.value=G[el.dataset.g]??'';
+  if(!el.dataset.b){el.dataset.b=1;el.addEventListener(el.tagName==='SELECT'?'change':'input',()=>setG(el.dataset.g,el.value))}
+ });
+}
+bind();render();renderHist();
+</script>
+</body>
+</html>
